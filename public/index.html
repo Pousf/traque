@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traque</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="banner" hidden></div>
+
+<section id="home" class="screen">
+  <h1>Traque</h1>
+  <p>Chasse à l'homme grandeur nature.</p>
+  <label>Ton pseudo <input id="name" maxlength="20" autocomplete="nickname"></label>
+  <button id="create">Créer une partie</button>
+  <hr>
+  <label>Code de la partie <input id="code" maxlength="5" autocapitalize="characters" autocomplete="off"></label>
+  <button id="join" class="secondary">Rejoindre</button>
+  <p class="hint">Ta position est partagée avec la partie pendant le jeu : les chasseurs se voient entre eux, les chassés n'apparaissent que dans un cercle. Garde l'écran allumé et cette page ouverte.</p>
+</section>
+
+<section id="lobby" class="screen" hidden>
+  <h1>Partie <span id="lobbyCode"></span></h1>
+  <button id="share" class="secondary">Partager le lien</button>
+  <p id="gpsLobby" class="hint"></p>
+  <ul id="players"></ul>
+  <fieldset id="settings">
+    <legend>Réglages</legend>
+    <label>Durée de chasse (min) <input type="number" data-k="duration" min="5" max="240"></label>
+    <label>Avance des chassés (min) <input type="number" data-k="headStart" min="0" max="60"></label>
+    <label>Rayon au début (m) <input type="number" data-k="radiusStart" min="50" max="3000"></label>
+    <label>Rayon à la fin (m) <input type="number" data-k="radiusEnd" min="30" max="3000"></label>
+    <label>Nouveau cercle toutes les (s) <input type="number" data-k="interval" min="15" max="600"></label>
+  </fieldset>
+  <button id="start">Lancer la partie</button>
+  <p id="waiting" class="hint">En attente du maître du jeu…</p>
+  <button class="leave link">Quitter la partie</button>
+</section>
+
+<section id="game" hidden>
+  <header>
+    <div><strong id="role"></strong><span id="status"></span></div>
+    <div id="clock"></div>
+  </header>
+  <div id="map"></div>
+  <footer>
+    <button id="recenter" class="secondary">Ma position</button>
+    <button id="chatBtn" class="secondary">Chat <span id="unread" hidden></span></button>
+    <button id="caught" class="danger">Je suis pris</button>
+    <button class="leave secondary">Quitter</button>
+  </footer>
+  <div id="chat" hidden>
+    <div class="chatHead"><strong>Chat des chasseurs</strong><button id="chatClose" class="secondary">Fermer</button></div>
+    <ul id="messages"></ul>
+    <form id="chatForm"><input id="chatInput" maxlength="300" placeholder="Message…" autocomplete="off"><button>Envoyer</button></form>
+  </div>
+  <div id="end" hidden>
+    <h2 id="winner"></h2>
+    <button id="reset">Rejouer</button>
+    <button class="leave secondary">Quitter</button>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
